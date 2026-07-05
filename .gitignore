@@ -1,0 +1,11 @@
+data/
+out/
+__pycache__/
+*.pyc
+*.pt
+*.pth
+checkpoints/
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/

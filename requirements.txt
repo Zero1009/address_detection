@@ -1,0 +1,21 @@
+# Core ML stack. torch is left unpinned for CUDA version compatibility -
+# the operator should install the correct CUDA build separately, e.g.:
+#   pip install torch --index-url https://download.pytorch.org/whl/cu121
+torch>=2.1
+transformers>=4.38,<5.0
+datasets>=2.16,<3.0
+# accelerate is required by transformers' Trainer for PyTorch training.
+accelerate>=0.26.0
+seqeval>=1.2.2
+pythainlp>=4.0
+pyyaml>=6.0
+# sentencepiece 0.2.1 segfaults on SentencePieceProcessor.Load on Windows+py3.12
+# (access violation); 0.2.0 works. Do NOT bump without testing tokenizer load.
+sentencepiece==0.2.0
+# protobuf required by transformers to convert the WangchanBERTa slow SPM
+# tokenizer -> fast (CamembertTokenizerFast) which supports offset_mapping.
+protobuf>=4.0
+numpy>=1.24,<2.0
+scikit-learn>=1.3
+requests>=2.31
+pytest>=7.4

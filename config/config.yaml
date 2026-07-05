@@ -1,0 +1,43 @@
+# Thai address-detection NER configuration.
+# Single-label BIO scheme: O, B-ADDR, I-ADDR.
+
+model_name: airesearch/wangchanberta-base-att-spm-uncased
+
+labels:
+  - O
+  - B-ADDR
+  - I-ADDR
+
+max_len: 416
+
+seed: 42
+
+paths:
+  data_geo: data/geo
+  data_synthetic: data/synthetic
+  data_real: data/real
+  data_real_raw: data/real/raw
+  data_real_gold: data/real/gold
+  data_thainer: data/thainer
+  out_dir: out
+  out_model: out/model
+
+train:
+  batch_size: 16
+  grad_accum: 1
+  lr: 3.0e-5
+  epochs: 4
+  fp16: true
+  seed: 42
+  warmup_ratio: 0.1
+  weight_decay: 0.01
+
+gen:
+  n_positive: 20000
+  n_negative: 12000
+  hard_negative_ratio: 0.5
+  seed: 42
+
+infer:
+  threshold: 0.5
+  window_stride: 350
